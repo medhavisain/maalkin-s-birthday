@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Bubbu ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      padding-top: 80px;
+      background-size: cover;
+      background-position: center;
+      animation: fade 1s ease;
+    }
+
+    .active { display: block; }
+
+    button {
+      padding: 12px 25px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: red;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0); opacity: 1;}
+      100% {transform: translateY(-100vh); opacity: 0;}
+    }
+
+    /* 🔊 Music Button (Black Horn) */
+    #musicBtn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 1000;
+      background: black;
+      color: white;
+      border-radius: 50%;
+      padding: 12px;
+      font-size: 18px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔊 Music Toggle Button -->
+<button onclick="toggleMusic()" id="musicBtn">🔊</button>
+
+<!-- Page 1 -->
+<div id="page1" class="page active" style="background-image:url('bg1.jpg.jpeg');">
+  <h1>Enter Password 💖</h1>
+  <input type="password" id="pass">
+  <br>
+  <button onclick="checkPass()">Enter</button>
+  <p id="wrong"></p>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="page" style="background-image:url('bg2.jpg.jpeg');">
+  <h1>Happy Birthday Bubbu😭🫶❤️🎂</h1>
+  <h2 id="typing"></h2>
+  <button onclick="nextPage(3)">Next ➡️</button>
+</div>
+
+<!-- Page 3 -->
+<div id="page3" class="page" style="background:black;">
+  <video width="300" controls>
+    <source src="video1.mp4" type="video/mp4">
+  </video>
+  <br>
+  <button onclick="nextPage(4)">Next ➡️</button>
+</div>
+
+<!-- Page 4 -->
+<div id="page4" class="page" style="background-image:url('bg3.jpg.jpg');">
+  <h2>MAALKIN KE LIYE PREM PATRR💌</h2>
+  <p id="loveText"></p>
+  <button onclick="nextPage(5)">Next ➡️</button>
+</div>
+
+<!-- Page 5 -->
+<div id="page5" class="page" style="background:black;">
+  <h2>HMESHA AAPKE SATH😭🫶❤️</h2>
+  <video width="300" controls>
+    <source src="video2.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+let isPlaying = false;
+
+function toggleMusic() {
+  let music = document.getElementById("bgMusic");
+
+  if (!isPlaying) {
+    music.play();
+    isPlaying = true;
+  } else {
+    music.pause();
+    isPlaying = false;
+  }
+}
+
+function checkPass() {
+  let pass = document.getElementById("pass").value;
+  if(pass === "452007") {
+    nextPage(2);
+    startTyping();
+    showLoveText();
+  } else {
+    document.getElementById("wrong").innerText = "Wrong Password ❌";
+  }
+}
+
+function nextPage(pageNum) {
+  let pages = document.getElementsByClassName("page");
+  for(let i=0;i<pages.length;i++){
+    pages[i].classList.remove("active");
+  }
+  document.getElementById("page"+pageNum).classList.add("active");
+}
+
+// Typing effect
+let msg = "I LOVEEEEEEEEE YOUUUUUUU MERE GOLU MOLU RASMALAI GULAB JAMUN SONPAPDI SE BACCHE😭🫶❤️";
+let i = 0;
+function startTyping() {
+  let speed = 50;
+  function type() {
+    if(i < msg.length) {
+      document.getElementById("typing").innerHTML += msg.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+// Love note typing
+let note = "HAPPY BIRTHDAY JAANU🥹🫶❤️\nAaj mera baccha 19 ho gya jb pehli baar mile the tb tum sirf 16 ke the ekdum chotu se🥹\nksm se bhagwan kre mere hisse ki saari khushiya tumhe mil jaye aur tumhari life ki hrr choti bdi problem ko mai apne sur lelu😭😭\nMaine tumhare sath puure 2 saal kb spend kiye pta he nhi chla aur tumne mujhe hmesha meri aukat se zyada pyaar diya h aur tumhari attention ki itni gandi aadat h ki na milne prr overthinking krne lgta hu please never get tired of me i know sometimes it's so hard to love someone like me😭😭\nI'm just so obsessed with you mtlb ek chotu se bacche mein meri puuri duniya smai h🥹🥹I'm so lucky to have you by my side🥹🫶 just keep growing my love you are the best person of my life and you are literally doing so good🫶just focus on your studies future health and everything🫂YOUR BOY IS ALWAYS BY YOUR SIDE NO MATTER WHAT and I need you till my last breath i found my peace in your presence🥹🫶\nWITHOUT YOU I'M NOTHING.I hope you never stop loving me cause I can't live without you...I LOVE YOU JAANU INFINITY SE BHI ZYADA UNIVERE MULTIUNIVERSE SE BHI ZYADA FOREVER WALA NEVERENDING WALA😭😭 I LOVE EVERY PART OF YOU PLEASE NEVER EVER LEAVE ME I WANT A GOOD LIFE WITH YOU....I CAN FIX INFINITE TIMES WITH YOU RATHER THAN GIVING UP O US.... ONCE AGAIN HAPPY BIRTHDAY SHONA I'M PROUD OF YOU ENJOY YOUR DAY🥹🫶 MWAAAAHH MWAAAAHHHH ILU <3💋💋💋💋💋";
+let j = 0;
+function showLoveText() {
+  let speed = 40;
+  function type2() {
+    if(j < note.length) {
+      document.getElementById("loveText").innerHTML += note.charAt(j);
+      j++;
+      setTimeout(type2, speed);
+    }
+  }
+  type2();
+}
+
+// Floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => { heart.remove(); }, 5000);
+}, 500);
+
+</script>
+
+</body>
+</html>
